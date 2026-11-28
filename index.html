@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Dev &amp; 3D Prototyping</title>
+    <meta name="description" content="Portfolio: sviluppo software e prototipazione 3D." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body data-mode="dev">
+    <div class="progress"><i id="progress"></i></div>
+    <nav class="nav">
+      <a href="#top" class="logo">SF<span class="blink">_</span></a>
+      <div class="mode"><span class="mode-dev">MODE: DEV</span><span class="mode-proto">MODE: PROTO</span></div>
+      <div class="links"><a href="#dev">./dev</a><a href="#proto">./3d</a><a href="#contact">./contatti</a></div>
+    </nav>
+
+    <header id="top" class="hero" data-mode="dev">
+      <div class="hero-side hero-dev">
+        <canvas id="matrix"></canvas>
+        <div class="hero-content">
+          <p class="kicker">&gt; init portfolio --mode=dev</p>
+          <h1 data-name id="hero-title"></h1>
+          <div class="dim dim-dev"><span>0x0500 bytes</span></div>
+          <p class="hero-sub">software_developer<span class="blink">█</span></p>
+        </div>
+      </div>
+      <div class="hero-side hero-proto">
+        <div class="bp-grid"></div>
+        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hero-content">
+          <p class="kicker">DWG-001 · SCALA 1:1 · Ø0.4 NOZZLE</p>
+          <h1 data-name class="proto-title"></h1>
+          <div class="dim"><span>1280.00 mm</span></div>
+          <p class="hero-sub">3D prototyper — CAD · stampa · elettronica</p>
+        </div>
+      </div>
+      <div class="split-line"><span>&lt;/&gt; DEV</span><span>PROTO ⬡</span></div>
+      <a class="scroll-hint" href="#dev">scroll ↓</a>
+    </header>
+
+    <main>
+      <section id="dev" class="dev" data-mode="dev">
+        <div class="scanlines"></div>
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <span class="prompt">root@faraci:~$</span>
+            <h2 class="scramble" data-text="./competenze --software">./competenze --software</h2>
+            <p class="sec-sub">// metà #1 — codice, sistemi, automazione</p>
+          </header>
+          <div class="dev-grid">
+            <div class="term reveal typer">
+              <div class="term-bar"><i></i><i></i><i></i><span>whoami.sh</span></div>
+              <pre class="term-body" id="whoami"></pre>
+            </div>
+            <div class="skills" id="dev-skills"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge" data-from="SOFTWARE" data-to="HARDWARE">
+        <div class="bridge-sticky">
+          <div class="bridge-bp"></div>
+          <p class="bridge-kicker">compilazione → slicing</p>
+          <div class="bridge-word">SOFTWARE</div>
+          <div class="bridge-bar"><i></i></div>
+          <p class="bridge-pct">0%</p>
+        </div>
+      </section>
+
+      <section id="proto" class="proto" data-mode="proto">
+        <div class="stage">
+          <canvas id="device"></canvas>
+          <div class="hud">
+            <span>FUSION://double-oled.f3d</span>
+            <span id="hud-layer">LAYER 000/240</span>
+            <span id="hud-z">Z 0.00mm</span>
+            <span class="hud-hint">↕ scroll · hover sui pezzi</span>
+          </div>
+          <div class="steps" id="steps"></div>
+          <div class="proto-rail"><i id="proto-rail"></i></div>
+        </div>
+      </section>
+
+      <section class="bridge" data-from="HARDWARE" data-to="SOFTWARE">
+        <div class="bridge-sticky">
+          <div class="bridge-bp"></div>
+          <p class="bridge-kicker">firmware dump → codice</p>
+          <div class="bridge-word">HARDWARE</div>
+          <div class="bridge-bar"><i></i></div>
+          <p class="bridge-pct">0%</p>
+        </div>
+      </section>
+
+      <section id="dev-projects-sec" class="dev" data-mode="dev">
+        <div class="scanlines"></div>
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <span class="prompt">root@faraci:~/progetti$</span>
+            <h2 class="scramble" data-text="ls -la ./progetti">ls -la ./progetti</h2>
+            <p class="sec-sub">// metà #1, parte 2 — cosa ho costruito</p>
+          </header>
+          <div class="projects" id="dev-projects"></div>
+
+          <h3 class="sub-head reveal scramble" data-text="$ ./shell --interattiva">$ ./shell --interattiva</h3>
+          <div class="term term-live reveal">
+            <div class="term-bar"><i></i><i></i><i></i><span>faraci-sh — digita 'help'</span></div>
+            <div class="term-body" id="term-out"></div>
+            <label class="term-input"><span>$</span><input id="term-in" autocomplete="off" spellcheck="false" aria-label="Comando terminale" placeholder="help" /></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge" data-from="SOFTWARE" data-to="HARDWARE">
+        <div class="bridge-sticky">
+          <div class="bridge-bp"></div>
+          <p class="bridge-kicker">deploy → banco di prova</p>
+          <div class="bridge-word">SOFTWARE</div>
+          <div class="bridge-bar"><i></i></div>
+          <p class="bridge-pct">0%</p>
+        </div>
+      </section>
+
+      <section class="real" data-mode="proto">
+        <div class="wrap real-grid">
+          <figure class="real-photo reveal" id="real-photo" data-shot="live">
+            <div class="shot">
+              <img src="/double-oled-live.jpg" alt="Il Double OLED acceso: i display mostrano RAM, uptime, carico e temperature di CPU e GPU" loading="lazy" width="1500" height="2000" />
+              <span class="hot" tabindex="0" style="--x: 31%; --y: 21%" data-label="Fader volume 1"></span>
+              <span class="hot" tabindex="0" style="--x: 58%; --y: 14%" data-label="Fader volume 2"></span>
+              <span class="hot" tabindex="0" style="--x: 40%; --y: 28%" data-label="Manopola"></span>
+              <span class="hot" tabindex="0" style="--x: 28%; --y: 52%" data-label="0x3C · Wi-Fi, RAM, uptime"></span>
+              <span class="hot" tabindex="0" style="--x: 52%; --y: 52%" data-label="0x3D · CPU e GPU"></span>
+            </div>
+            <div class="shot shot-off">
+              <img src="/double-oled.jpg" alt="Il Double OLED all'avvio: in attesa del PC, con segnale Wi-Fi e indirizzi IP sui display" loading="lazy" width="1500" height="2000" />
+              <span class="hot" tabindex="0" style="--x: 38%; --y: 61%" data-label="0x3C · in attesa del PC"></span>
+              <span class="hot" tabindex="0" style="--x: 60%; --y: 61%" data-label="0x3D · PC offline"></span>
+            </div>
+            <span class="scan"></span>
+            <div class="shot-toggle">
+              <button type="button" data-shot="off">BOOT</button>
+              <button type="button" data-shot="live">LIVE</button>
+            </div>
+          </figure>
+          <div class="real-text reveal">
+            <span class="prompt">REV.C // PROTOTIPO REALE</span>
+            <h2>Dal render al banco</h2>
+            <p>Il modello che hai appena smontato esiste davvero: un monitor hardware da scrivania stampato in PLA. All'avvio aspetta il PC in rete; appena connesso mostra in tempo reale RAM, uptime, carico, frequenza e temperature di CPU e GPU, mentre i due fader regolano il volume.</p>
+            <ul class="specs">
+              <li><b>MCU</b><span>ESP32 · Wi-Fi</span></li>
+              <li><b>Display</b><span>2× SSD1306 128×64 · I²C</span></li>
+              <li><b>Dati</b><span>CPU · GPU · RAM · uptime · RSSI</span></li>
+              <li><b>Input</b><span>2 fader volume + manopola</span></li>
+              <li><b>Case</b><span>PLA bianco · FDM</span></li>
+              <li><b>Link</b><span>PC in LAN · porta 9000</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="proto-skills" data-mode="proto">
+        <div class="wrap">
+          <header class="sec-head bp reveal">
+            <span class="prompt">DWG-002 // REV.B</span>
+            <h2 class="scramble" data-text="Competenze di prototipazione">Competenze di prototipazione</h2>
+            <p class="sec-sub">metà #2 — dall'idea all'oggetto fisico</p>
+          </header>
+          <div class="bp-cards" id="proto-skills"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap reveal">
+          <h2 class="split-title"><span class="c-dev">&lt;costruiamo/&gt;</span><span class="c-proto">qualcosa insieme</span></h2>
+          <p class="contact-sub">Hai un'idea da sviluppare? Rispondi a qualche domanda: in 2 minuti ho tutto quello che serve per capire come aiutarti.</p>
+          <div class="wizard" id="wizard" aria-live="polite"></div>
+          <div class="contact-links" id="contact-links"></div>
+          <p class="foot">© <span id="year"></span> <span data-name></span> — TypeScript + three.js</p>
+        </div>
+      </section>
+    </main>
+    <div class="tip" id="tip"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
