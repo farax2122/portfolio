@@ -127,15 +127,15 @@
         <div class="wrap real-grid">
           <figure class="real-photo reveal" id="real-photo" data-shot="live">
             <div class="shot">
-              <img src="/double-oled-live.jpg" alt="Il Double OLED acceso: i display mostrano RAM, uptime, carico e temperature di CPU e GPU" loading="lazy" width="1500" height="2000" />
-              <span class="hot" tabindex="0" style="--x: 31%; --y: 21%" data-label="Fader volume 1"></span>
-              <span class="hot" tabindex="0" style="--x: 58%; --y: 14%" data-label="Fader volume 2"></span>
-              <span class="hot" tabindex="0" style="--x: 40%; --y: 28%" data-label="Manopola"></span>
+              <img src="double-oled-live.jpg" alt="Il Double OLED acceso: i display mostrano RAM, uptime, carico e temperature di CPU e GPU" loading="lazy" width="1500" height="2000" />
+              <span class="hot" tabindex="0" style="--x: 31%; --y: 21%" data-label="Slider volume master"></span>
+              <span class="hot" tabindex="0" style="--x: 58%; --y: 14%" data-label="Slider volume app"></span>
+              <span class="hot" tabindex="0" style="--x: 40%; --y: 28%" data-label="Encoder · navigazione menu"></span>
               <span class="hot" tabindex="0" style="--x: 28%; --y: 52%" data-label="0x3C · Wi-Fi, RAM, uptime"></span>
               <span class="hot" tabindex="0" style="--x: 52%; --y: 52%" data-label="0x3D · CPU e GPU"></span>
             </div>
             <div class="shot shot-off">
-              <img src="/double-oled.jpg" alt="Il Double OLED all'avvio: in attesa del PC, con segnale Wi-Fi e indirizzi IP sui display" loading="lazy" width="1500" height="2000" />
+              <img src="double-oled.jpg" alt="Il Double OLED all'avvio: in attesa del PC, con segnale Wi-Fi e indirizzi IP sui display" loading="lazy" width="1500" height="2000" />
               <span class="hot" tabindex="0" style="--x: 38%; --y: 61%" data-label="0x3C · in attesa del PC"></span>
               <span class="hot" tabindex="0" style="--x: 60%; --y: 61%" data-label="0x3D · PC offline"></span>
             </div>
@@ -148,16 +148,27 @@
           <div class="real-text reveal">
             <span class="prompt">REV.C // PROTOTIPO REALE</span>
             <h2>Dal render al banco</h2>
-            <p>Il modello che hai appena smontato esiste davvero: un monitor hardware da scrivania stampato in PLA. All'avvio aspetta il PC in rete; appena connesso mostra in tempo reale RAM, uptime, carico, frequenza e temperature di CPU e GPU, mentre i due fader regolano il volume.</p>
+            <p>Il modello che hai appena smontato esiste davvero: un monitor hardware da scrivania stampato in PLA. All'avvio aspetta il PC in rete; appena connesso mostra in tempo reale RAM, uptime, carico, frequenza e temperature di CPU e GPU, mentre gli slider regolano volume master e volume di un’app.</p>
             <ul class="specs">
               <li><b>MCU</b><span>ESP32 · Wi-Fi</span></li>
               <li><b>Display</b><span>2× SSD1306 128×64 · I²C</span></li>
               <li><b>Dati</b><span>CPU · GPU · RAM · uptime · RSSI</span></li>
-              <li><b>Input</b><span>2 fader volume + manopola</span></li>
+              <li><b>Input</b><span>encoder rotativo + 2 slider volume</span></li>
               <li><b>Case</b><span>PLA bianco · FDM</span></li>
               <li><b>Link</b><span>PC in LAN · porta 9000</span></li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section id="devices" class="devices" data-mode="proto">
+        <div class="wrap">
+          <header class="sec-head bp reveal">
+            <span class="prompt">DWG-003 // BOM</span>
+            <h2 class="scramble" data-text="Dispositivi costruiti">Dispositivi costruiti</h2>
+            <p class="sec-sub">circuito, firmware e case: ogni pezzo progettato e stampato da me</p>
+          </header>
+          <div class="device-cards" id="device-cards"></div>
         </div>
       </section>
 

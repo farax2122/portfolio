@@ -1,5 +1,5 @@
 import './style.css';
-import { profile, devSkills, devProjects, protoSkills, protoSteps } from './data';
+import { profile, devSkills, devProjects, devices, protoSkills, protoSteps } from './data';
 import { createDevice } from './device';
 import { initWizard } from './wizard';
 
@@ -22,6 +22,19 @@ $('#dev-skills').innerHTML = devSkills
 
 $('#dev-projects').innerHTML = devProjects
   .map((p) => `<a class="project reveal" href="${p.link}"><span class="path">~/progetti/${p.slug}</span><h4>${p.title}</h4><p>${p.desc}</p><div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div></a>`)
+  .join('');
+
+$('#device-cards').innerHTML = devices
+  .map(
+    (d, i) => `<article class="device-card reveal${i === 0 ? ' featured' : ''}">
+      <span class="no">DEV-${String(i + 1).padStart(2, '0')} · ${d.kind}</span>
+      <h3>${d.name}</h3>
+      <p>${d.desc}</p>
+      <dl>${d.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="tags">${d.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+      ${d.link ? `<a class="wz-btn" href="${d.link}">${d.linkLabel ?? 'dettagli →'}</a>` : ''}
+    </article>`,
+  )
   .join('');
 
 $('#proto-skills').innerHTML = protoSkills
@@ -158,7 +171,8 @@ realPhoto.addEventListener('click', (e) => {
 const out = $('#term-out'), input = $<HTMLInputElement>('#term-in');
 const goProto = () => (jumpTo('#proto', './3d'), 'avvio modalità prototipazione... ⬡');
 const commands: Record<string, () => string | void> = {
-  help: () => 'comandi: whoami · skills · projects · contact · idea · oled · 3d · clear · sudo',
+  help: () => 'comandi: whoami · skills · projects · devices · contact · idea · oled · 3d · clear · sudo',
+  devices: () => devices.map((d) => `${d.name.padEnd(30)} ${d.specs[0][1]}`).join('\n'),
   idea: () => (jumpTo('#contact', './project-wizard'), 'apro il wizard: raccontami la tua idea →'),
   whoami: () => `${profile.name} — ${profile.role}`,
   skills: () => devSkills.map((s) => `${s.name.padEnd(28)} [${bar(s.level)}] ${s.level}%`).join('\n'),

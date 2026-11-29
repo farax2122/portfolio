@@ -274,7 +274,7 @@ export function createDevice(canvas: HTMLCanvasElement, tip: HTMLElement) {
   const knobHole = new THREE.Path();
   knobHole.absarc(0, knobY, 0.2, 0, Math.PI * 2, false);
   topShape.holes.push(knobHole);
-  addPart('Piano superiore', 'Asole per i 2 fader del volume · foro manopola', [0, 2.8, 0], [topFrame([mesh(plate(topShape), white)])]);
+  addPart('Piano superiore', 'Asole per i 2 slider del volume · foro per l’encoder', [0, 2.8, 0], [topFrame([mesh(plate(topShape), white)])]);
 
   const topScrews = [[-3.3, 0.45, 0.16], [3.3, 0.45, 0.16], [-3.3, 4.6, 0.16], [3.3, 4.6, 0.16], [-slotX, 0.6, 0.1], [slotX, 0.6, 0.1]].map(([x, y, r]) => {
     const s = screw(r);
@@ -286,7 +286,7 @@ export function createDevice(canvas: HTMLCanvasElement, tip: HTMLElement) {
 
   // fader + potenziometro sotto il piano (si muovono con lo scroll)
   const slidePot = (x: number) => mesh(new THREE.BoxGeometry(0.9, slotTo - slotFrom + 1, 0.5), steel, x, (slotFrom + slotTo) / 2, -0.3);
-  addPart('Fader + potenziometro', 'Slide pot lineari letti dagli ADC · i fader controllano il volume del PC', [0, 1.5, 0], [
+  addPart('Slider + encoder', 'Slider lineari: volume master e volume di un’app configurabile · encoder rotativo per i menu', [0, 1.5, 0], [
     topFrame([slidePot(-slotX), slidePot(slotX), mesh(new THREE.BoxGeometry(1.0, 1.0, 0.6), steel, 0, knobY, -0.35)]),
   ]);
 
@@ -302,7 +302,7 @@ export function createDevice(canvas: HTMLCanvasElement, tip: HTMLElement) {
   const knobMark = mesh(new THREE.BoxGeometry(0.06, 0.32, 0.04), white, 0, 0.18, 1.17);
   knob.add(knobBody, knobTop, knobMark);
   knob.position.set(0, knobY, 0);
-  addPart('Cappucci & manopola', 'Cappucci dei fader volume · manopola con cappuccio rosso', [0, 4.0, 0], [topFrame([capL, capR, knob])]);
+  addPart('Cappucci & encoder', 'Cappucci degli slider volume · encoder rotativo per navigare i menu', [0, 4.0, 0], [topFrame([capL, capR, knob])]);
 
   addPart('PCB + ESP32', 'Microcontrollore Wi-Fi · bus I²C condiviso tra i due OLED', [0, 0.6, 0], [
     mesh(new THREE.BoxGeometry(6.5, 0.1, 5), mat(0x0d5c3a, 0.1, 0.5), 0, 0.6, -0.8),

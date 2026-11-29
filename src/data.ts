@@ -2,83 +2,117 @@
 
 export const profile = {
   name: 'Salvatore Faraci',
-  role: 'Software Developer & 3D Prototyper',
+  role: 'Software Engineer · Cloud, Full Stack & Hardware Maker',
   links: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Email', href: 'mailto:ciao@example.com' },
-    { label: 'Printables', href: 'https://www.printables.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/salvatorefaraci' },
+    { label: 'Email', href: 'mailto:salvatore.faraci.ing@gmail.com' }
   ],
   whoami: [
     '$ whoami',
-    'salvatore faraci — ingegnere, developer, maker',
+    'salvatore faraci — software engineer: cloud, full stack & hardware maker',
     '$ cat focus.txt',
-    'software che parla con l\'hardware.',
-    'dal codice al pezzo stampato, end-to-end.',
-    '$ uptime',
-    'scrivo codice di giorno, slicing di notte.',
+    'servizi REST, cloud e CI/CD di giorno.',
+    'dispositivi IoT end-to-end di notte: circuito, firmware, case 3D.',
+    '$ cat lingue.txt',
+    'italiano · english B2–C1',
     '$ ./status --now',
     'aperto a collaborazioni e progetti nuovi.',
   ],
 };
 
+// ponytail: livelli indicativi, regolali a tuo gusto
 export const devSkills = [
-  { name: 'TypeScript / JavaScript', level: 90 },
-  { name: 'C / C++ (embedded)', level: 82 },
-  { name: 'Python', level: 80 },
-  { name: 'Node.js / REST API', level: 85 },
-  { name: 'React / Web frontend', level: 78 },
-  { name: 'Linux / Docker / CI', level: 75 },
-  { name: 'Git / architettura software', level: 85 },
+  { name: 'Java / programmazione a oggetti', level: 70 },
+  { name: 'REST API & servizi backend', level: 70 },
+  { name: 'Full stack web (TypeScript / JS)', level: 85 },
+  { name: 'Cloud & CI/CD', level: 55 },
+  { name: 'Docker / servizi containerizzati', level: 45 },
+  { name: 'C / C++ embedded (ESP32)', level: 50 },
+  { name: 'C# / .NET (base)', level: 30 },
 ];
 
 export const devProjects = [
   {
     slug: 'double-oled',
     title: 'Double OLED',
-    desc: 'Monitor hardware da scrivania: un ESP32 riceve via Wi-Fi CPU, GPU, RAM e uptime dal PC e li mostra su due SSD1306; due fader regolano il volume.',
-    tags: ['C++', 'ESP32', 'Wi-Fi', 'I²C'],
+    desc: 'Pipeline IoT in piccolo: un programma sul PC espone i dati di sistema, il dispositivo li riceve via Wi-Fi e li mostra in tempo reale su due OLED.',
+    tags: ['Client–server', 'Wi-Fi', 'Real-time', 'Firmware'],
     link: '#proto',
+  },
+  {
+    slug: 'microfono-esp32',
+    title: 'Microfono da scrivania',
+    desc: 'Microfono costruito attorno a un ESP32-C3, con controllo di volume e muto da potenziometro e LED di stato.',
+    tags: ['ESP32-C3', 'Embedded', 'Audio', 'Hardware UI'],
+    link: '#devices',
   },
   {
     slug: 'portfolio',
     title: 'Questo portfolio',
-    desc: 'Sito scroll-driven in TypeScript + three.js: metà terminale, metà CAD, collegati dal modello 3D.',
+    desc: 'Sito scroll-driven in TypeScript + three.js: metà terminale, metà CAD, collegati dal modello 3D del Double OLED.',
     tags: ['TypeScript', 'three.js', 'Vite'],
     link: '#top',
   },
+];
+
+// Dispositivi costruiti (metà PROTO). `link` opzionale: porta al viewer 3D o a una pagina esterna.
+export const devices: { name: string; kind: string; desc: string; specs: [string, string][]; tags: string[]; link?: string; linkLabel?: string }[] = [
   {
-    slug: 'iot-dashboard',
-    title: 'IoT Dashboard',
-    desc: 'Backend Node.js + dashboard web per telemetria in tempo reale da dispositivi custom via MQTT.',
-    tags: ['Node.js', 'MQTT', 'WebSocket'],
-    link: '#',
+    name: 'Double OLED',
+    kind: 'Monitor PC da scrivania · IoT',
+    desc: 'Si collega via Wi-Fi a un PC su cui gira un programma dedicato che espone i dati di sistema: RAM, uptime, carico e temperature di CPU e GPU in tempo reale su due display. Un encoder rotativo naviga i menu, due slider regolano il volume master e quello di un’app scelta dalle impostazioni.',
+    specs: [
+      ['MCU', 'ESP32 · Wi-Fi'],
+      ['Display', '2× SSD1306 128×64 · I²C'],
+      ['Input', 'Encoder rotativo + 2 slider'],
+      ['Software', 'Agent PC + firmware, client–server'],
+      ['Case', 'Modellato in 3D · PLA'],
+    ],
+    tags: ['Real-time monitoring', 'Wi-Fi', 'Firmware', 'Modellazione 3D'],
+    link: '#proto',
+    linkLabel: 'apri nel viewer 3D →',
   },
   {
-    slug: 'cli-tools',
-    title: 'Dev CLI Toolkit',
-    desc: 'Raccolta di tool da riga di comando per automatizzare build, deploy e test di firmware.',
-    tags: ['Python', 'CLI', 'CI/CD'],
-    link: '#',
+    name: 'Microfono da scrivania',
+    kind: 'Periferica audio',
+    desc: 'Microfono costruito attorno a un ESP32-C3: un potenziometro gestisce volume e muto, un LED mostra lo stato del microfono. Case e supporto modellati e stampati in 3D.',
+    specs: [
+      ['MCU', 'ESP32-C3'],
+      ['Input', 'Potenziometro volume / muto'],
+      ['Feedback', 'LED di stato'],
+      ['Case', 'Stampa 3D'],
+    ],
+    tags: ['ESP32-C3', 'Embedded', 'Audio', 'Stampa 3D'],
+  },
+  {
+    name: 'Aspiratore fumi di saldatura',
+    kind: 'Attrezzatura da banco',
+    desc: 'Aspiratore per i fumi di saldatura con supporto regolabile per la ventola, progettato in Fusion 360 e stampato in 3D.',
+    specs: [
+      ['Funzione', 'Aspirazione fumi al banco'],
+      ['CAD', 'Fusion 360'],
+      ['Struttura', 'Stand regolabile stampato in 3D'],
+    ],
+    tags: ['Fusion 360', 'Stampa 3D', 'Workshop'],
   },
 ];
 
 export const protoSkills = [
-  { name: 'CAD parametrico', desc: 'Fusion 360: modellazione parametrica, assiemi con giunti, vincoli e tavole tecniche.', level: 88 },
-  { name: 'Stampa 3D FDM', desc: 'PLA, PETG, TPU. Tolleranze, orientamento, supporti, inserti filettati a caldo.', level: 90 },
+  { name: 'CAD parametrico', desc: 'Fusion 360: modellazione parametrica, assiemi con giunti, vincoli e tavole tecniche.', level: 60 },
+  { name: 'Stampa 3D FDM', desc: 'PLA, PETG, TPU. Tolleranze, orientamento, supporti, inserti filettati a caldo.', level: 65 },
   { name: 'Elettronica & PCB', desc: 'Schemi, PCB custom, integrazione di sensori e display OLED su bus I²C/SPI.', level: 75 },
-  { name: 'Prototipazione rapida', desc: 'Iterazioni veloci: dallo schizzo al prototipo funzionante in pochi giorni.', level: 85 },
-  { name: 'Design for Manufacturing', desc: 'Pezzi pensati per essere stampati, assemblati e riparati senza sorprese.', level: 78 },
-  { name: 'CAM & finitura', desc: 'Percorsi utensile, post-processing, levigatura e verniciatura dei pezzi.', level: 65 },
+  { name: 'Prototipazione rapida', desc: 'Iterazioni veloci: dallo schizzo al prototipo funzionante in pochi giorni.', level: 80 },
+  { name: 'Design for Manufacturing', desc: 'Pezzi pensati per essere stampati, assemblati e riparati senza sorprese.', level: 65 },
+  { name: 'CAM & finitura', desc: 'Percorsi utensile, post-processing, levigatura e verniciatura dei pezzi.', level: 50 },
 ];
 
 // Fasi del viewer 3D: `from`/`to` sono la frazione di scroll della sezione, `oled` appare sul display 0x3D.
 export const protoSteps = [
-  { from: 0.0, to: 0.17, oled: 'CONCEPT', tag: '01 // CONCEPT', title: 'Double OLED', text: 'Un monitor hardware da scrivania: due display OLED con lo stato del PC in tempo reale, più due fader per il volume e una manopola. Tutto via Wi-Fi.' },
+  { from: 0.0, to: 0.17, oled: 'CONCEPT', tag: '01 // CONCEPT', title: 'Double OLED', text: 'Un monitor hardware da scrivania: due display OLED con lo stato del PC in tempo reale, un encoder per i menu e due slider per il volume (master + app). Tutto via Wi-Fi.' },
   { from: 0.17, to: 0.4, oled: 'CAD', tag: '02 // CAD PARAMETRICO', title: 'Vista esplosa', text: 'Case a console in Fusion 360: base, fianchi, fronte inclinato con due finestre OLED, piano con asole per i fader. Passa il mouse sui pezzi.' },
   { from: 0.4, to: 0.62, oled: 'BLUEPRINT', tag: '03 // BLUEPRINT', title: 'Tolleranze & geometria', text: 'Wireframe per verificare interferenze e giochi: finestre OLED, corsa dei fader, viti M2/M3 a brugola.' },
   { from: 0.62, to: 0.82, oled: 'PRINT', tag: '04 // STAMPA & FIRMWARE', title: 'Dal file al pezzo', text: 'Stampa FDM in PLA bianco, cablaggio I²C (0x3C e 0x3D sullo stesso bus) e flash del firmware ESP32.' },
-  { from: 0.82, to: 1.01, oled: 'LIVE', tag: '05 // SOFTWARE ⇄ HARDWARE', title: 'Le due metà si incontrano', text: 'PC connesso: RAM, uptime, CPU e GPU in diretta sui due OLED. Lo scroll muove i fader, che sul dispositivo reale regolano il volume del PC. Il codice della prima metà, dentro l\'oggetto della seconda.' },
+  { from: 0.82, to: 1.01, oled: 'LIVE', tag: '05 // SOFTWARE ⇄ HARDWARE', title: 'Le due metà si incontrano', text: 'PC connesso: RAM, uptime, CPU e GPU in diretta sui due OLED. Lo scroll muove gli slider, che sul dispositivo reale regolano volume master e volume di un’app. Il codice della prima metà, dentro l\'oggetto della seconda.' },
 ];
 
 // Wizard "costruiamo qualcosa insieme": domande per capire le esigenze di chi ha un'idea.
